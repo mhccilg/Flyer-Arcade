@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackjack | Chaminade Arcade</title>
+  <meta name="description" content="Six-deck blackjack for play chips. Dealer stands on all 17s, blackjack pays 3 to 2.">
+  <meta name="theme-color" content="#F4EEDD">
+  <link rel="icon" type="image/png" href="/assets/block-c.png">
+  <link rel="stylesheet" href="/shared/arcade.css">
+  <link rel="stylesheet" href="/games/blackjack/style.css">
+  <script type="module" src="/shared/header.js"></script>
+  <script type="module" src="/games/blackjack/main.js"></script>
+</head>
+<body>
+  <header class="site-bar" data-back></header>
+
+  <main class="game">
+    <div class="game-head">
+      <h1>Blackjack</h1>
+      <button type="button" class="btn" id="help">How to play</button>
+      <button type="button" class="btn" id="mute">Sound on</button>
+    </div>
+
+    <section class="table" id="table" aria-label="Blackjack table">
+      <div class="shoe" id="shoe" aria-hidden="true"></div>
+
+      <div class="seat">
+        <p class="seat-label">Dealer <span class="total" id="dealer-total"></span></p>
+        <div class="cards" id="dealer-cards"></div>
+      </div>
+
+      <svg class="print" viewBox="0 0 640 92" aria-hidden="true">
+        <defs>
+          <path id="arc-a" d="M20 14 Q320 78 620 14"/>
+          <path id="arc-b" d="M50 48 Q320 104 590 48"/>
+        </defs>
+        <text class="print-a"><textPath href="#arc-a" startOffset="50%" text-anchor="middle">Blackjack pays 3 to 2</textPath></text>
+        <text class="print-b"><textPath href="#arc-b" startOffset="50%" text-anchor="middle">Dealer stands on all 17s. Insurance pays 2 to 1.</textPath></text>
+      </svg>
+
+      <p class="message" id="message" role="status"></p>
+      <div class="hands" id="hands"></div>
+    </section>
+
+    <section class="rail" id="rail" aria-label="Controls" tabindex="-1">
+      <dl class="money">
+        <div><dt>Chips</dt><dd id="balance"></dd></div>
+        <div><dt>Bet</dt><dd id="bet"></dd></div>
+      </dl>
+
+      <div class="controls" id="bet-controls">
+        <div class="chips" role="group" aria-label="Add to bet">
+          <button type="button" class="chip chip-5" data-chip="5" aria-label="Add 5">5</button>
+          <button type="button" class="chip chip-25" data-chip="25" aria-label="Add 25">25</button>
+          <button type="button" class="chip chip-100" data-chip="100" aria-label="Add 100">100</button>
+          <button type="button" class="chip chip-500" data-chip="500" aria-label="Add 500">500</button>
+        </div>
+        <div class="bet-buttons">
+          <button type="button" class="btn" id="clear">Clear bet</button>
+          <button type="button" class="btn btn-primary" id="deal">Deal</button>
+        </div>
+      </div>
+
+      <div class="controls actions" id="play-controls" hidden>
+        <button type="button" class="btn" data-action="surrender">Surrender <kbd>R</kbd></button>
+        <button type="button" class="btn" data-action="split">Split <kbd>P</kbd></button>
+        <button type="button" class="btn" data-action="double">Double <kbd>D</kbd></button>
+        <button type="button" class="btn btn-primary" data-action="hit">Hit <kbd>H</kbd></button>
+        <button type="button" class="btn btn-primary" data-action="stand">Stand <kbd>S</kbd></button>
+      </div>
+
+      <div class="controls actions" id="insurance-controls" hidden>
+        <button type="button" class="btn" data-action="insure" id="insure">Buy insurance</button>
+        <button type="button" class="btn btn-primary" data-action="decline">No insurance</button>
+      </div>
+
+      <div class="controls" id="broke-controls" hidden>
+        <button type="button" class="btn btn-primary" id="reset">Reset chips</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <h2 id="stats-title">Your record</h2>
+      <dl>
+        <div><dt>Hands played</dt><dd id="stat-hands"></dd></div>
+        <div><dt>Wins</dt><dd id="stat-wins"></dd></div>
+        <div><dt>Losses</dt><dd id="stat-losses"></dd></div>
+        <div><dt>Biggest win</dt><dd id="stat-biggest"></dd></div>
+      </dl>
+      <p>Play chips only. They have no cash value.</p>
+    </section>
+  </main>
+
+  <p class="sr-only" id="narrator" aria-live="polite"></p>
+
+  <dialog class="panel help" id="help-dialog" aria-labelledby="help-title">
+    <div class="panel-head">
+      <h2 id="help-title">How to play</h2>
+      <button type="button" class="btn" id="help-close">Close</button>
+    </div>
+    <p>Get closer to 21 than the dealer without going over. Face cards count 10. An ace counts 11, or 1 if 11 would put you over.</p>
+    <table>
+      <caption class="sr-only">Moves and their keys</caption>
+      <thead><tr><th scope="col">Move</th><th scope="col">Key</th><th scope="col">What it does</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Deal</th><td><kbd>Enter</kbd></td><td>Starts a round with your bet.</td></tr>
+        <tr><th scope="row">Hit</th><td><kbd>H</kbd></td><td>Take a card.</td></tr>
+        <tr><th scope="row">Stand</th><td><kbd>S</kbd></td><td>Keep your total.</td></tr>
+        <tr><th scope="row">Double</th><td><kbd>D</kbd></td><td>Double the bet and take exactly one card.</td></tr>
+        <tr><th scope="row">Split</th><td><kbd>P</kbd></td><td>Turn a pair into two hands. Up to four hands. Split aces get one card each and cannot be split again.</td></tr>
+        <tr><th scope="row">Surrender</th><td><kbd>R</kbd></td><td>Give up your first two cards and get half the bet back.</td></tr>
+      </tbody>
+    </table>
+    <h3>House rules</h3>
+    <ul>
+      <li>Six decks, shuffled when three quarters are used.</li>
+      <li>An ace with a ten-value card is blackjack and pays 3 to 2. After a split it is just 21.</li>
+      <li>The dealer stands on every 17 and checks for blackjack before you play.</li>
+      <li>If the dealer shows an ace you can insure for half your bet. It pays 2 to 1 if the dealer has blackjack.</li>
+      <li>Bets run from 5 to 500. If you run out, the Reset chips button gives you 1,000 more.</li>
+    </ul>
+  </dialog>
+</body>
+</html>
