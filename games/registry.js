@@ -12,4 +12,11 @@ export const builtInGames = [
     category: 'Misc.',
     thumbnail: '/games/blackjack/thumbnail.webp',
   },
+  {
+    slug: 'michael',
+    title: 'Michael: Heavenly Chambers',
+    description: 'Lead the archangel Michael through three chambers of lamp puzzles and fallen angels, then face Lucifer.',
+    category: 'Progression',
+    thumbnail: '/games/michael/thumbnail.webp',
+  },
 ];

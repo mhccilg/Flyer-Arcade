@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/michael_heavenly_chambers", "destination": "/michael", "permanent": false },
+    { "source": "/michael_heavenly_chambers.html", "destination": "/michael", "permanent": false }
+  ],
   "rewrites": [
     { "source": "/:slug([a-z0-9-]+)", "destination": "/games/:slug" }
   ]
