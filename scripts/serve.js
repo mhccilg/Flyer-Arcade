@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const port = Number(process.env.PORT) || 3000;
+const { redirects } = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -40,6 +41,11 @@ createServer(async (request, response) => {
   }
   if (path.length > 1 && path.endsWith('/')) {
     response.writeHead(308, { Location: path.replace(/\/+$/, '').replace(/^\/+/, '/') || '/' }).end();
+    return;
+  }
+  const redirect = redirects.find((rule) => rule.source === path);
+  if (redirect) {
+    response.writeHead(redirect.permanent ? 308 : 307, { Location: redirect.destination }).end();
     return;
   }
   const file = await find(path);
